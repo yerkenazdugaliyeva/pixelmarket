@@ -1,0 +1,42 @@
+/* Eneba-inspired layer on top of index.css / extra.css.
+   Only the brand purple (#4618AC) is taken from eneba.com's theme-color; other tones are approximations. */
+:root { --brand: #4618ac; --brand-dark: #36128a; }
+
+.header { background: var(--brand); border-bottom: 0; }
+.header-inner { height: 68px; }
+.logo { color: #fff; font-size: 24px; letter-spacing: 1.5px; }
+.search input { background: #fff; color: #1a0d36; border: 0; height: 42px; border-radius: 8px; }
+.search input::placeholder { color: #8b7fae; }
+.nav a, .nav .link-btn { color: #fff; font-weight: 600; font-size: 14px; }
+.btn.small { padding: 8px 16px; background: #fff; color: var(--brand); }
+.btn.small:hover { background: #ece6ff !important; }
+.count { background: #ffd447; color: #1a0d36; }
+
+.subnav { background: var(--brand-dark); }
+.subnav-inner { display: flex; gap: 26px; height: 42px; align-items: center; overflow-x: auto; white-space: nowrap; }
+.subnav a { color: #d9cdf7; font-size: 14px; font-weight: 600; }
+.subnav a:hover { color: #fff; }
+
+.block-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.block-head h2 { margin: 0; font-size: 24px; }
+.block-head a { color: var(--accent-hover); font-weight: 700; font-size: 14px; }
+
+.cover-fallback { font-size: 20px; }
+.cover-fallback span { padding: 14px; text-align: center; line-height: 1.25; text-shadow: 0 2px 8px rgba(0,0,0,.45); color: #fff; }
+.card { border: 1px solid transparent; }
+.card:hover { border-color: var(--accent); }
+
+.footer { background: var(--brand-dark); margin-top: 40px; padding: 36px 0 16px; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.footer h4 { margin: 0 0 12px; color: #fff; }
+.footer a { display: block; color: #d9cdf7; margin-bottom: 8px; font-size: 14px; }
+.footer a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 24px; padding-top: 14px; }
+@media (max-width: 800px) { .footer-inner { grid-template-columns: 1fr; } }
+
+/* Banner with a background picture (falls back to the purple gradient if the file is missing) */
+.banner { position: relative; overflow: hidden; }
+.banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.banner::after { content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(26,13,54,.85) 0%, rgba(26,13,54,.35) 55%, rgba(26,13,54,0) 100%); }
+.banner-text, .banner .dots { position: relative; z-index: 2; }
