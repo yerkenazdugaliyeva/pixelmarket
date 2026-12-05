@@ -55,7 +55,6 @@ CREATE TABLE products (
   is_bestseller TINYINT(1) NOT NULL DEFAULT 0,
   is_featured TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FULLTEXT KEY ft_products_name (name),
   KEY idx_products_platform (platform_id),
   KEY idx_products_region (region_id),
   CONSTRAINT fk_products_platform FOREIGN KEY (platform_id) REFERENCES platforms(id),
