@@ -2,6 +2,11 @@
 
 A digital game-key marketplace in the style of eneba.com. Built for the Eneba Intern Assignment 2027.
 
+**Live demo:** https://pixelmarket-7mv2.onrender.com
+(free hosting: after a period of inactivity the first load can take up to about a minute while the server wakes up)
+
+**Test checkout:** register any account, add an offer to the cart and pay with the test card `4242 4242 4242 4242` (any expiry and CVC). No real money is involved.
+
 **Stack:** React 19 + TypeScript + Vite (frontend), PHP 8 REST API (backend), MySQL/MariaDB (database).
 
 ## What is implemented
@@ -23,6 +28,10 @@ A digital game-key marketplace in the style of eneba.com. Built for the Eneba In
 * Payment is simulated: only the test card `4242 4242 4242 4242` succeeds. No real money, no card data is stored.
 * Search runs the typo matching in PHP over product names. That is fine for a few hundred products; for a large catalog I would move it to a search engine (e.g. Meilisearch or MySQL FULLTEXT with trigrams).
 * Seller side (adding offers/keys) is not built; the data is seeded in `schema.sql`.
+
+## Deployment
+
+One Docker container (see `Dockerfile`) builds the React app and serves it together with the PHP API from the same address (no CORS, same-origin login cookie). It runs on Render's free tier; the database is a free TiDB Cloud Starter instance (MySQL compatible). Database settings are passed as environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSL`).
 
 ## Run locally (XAMPP)
 

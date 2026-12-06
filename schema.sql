@@ -468,6 +468,6 @@ INSERT INTO home_blocks (slug,title,type,endpoint,sort_order) VALUES
 ('new','New releases','product_row','/api/home/new.php',4);
 
 INSERT INTO banners (title,subtitle,image_url,link_url,sort_order) VALUES
-('Baldur''s Gate 3','Up to 40% off from verified sellers','/banners/bg3.jpg','/product/baldurs-gate-3',1),
+('Baldur''s Gate 3','Up to 40% off from verified sellers','/banners/bg3.jpg','/product/baldur-s-gate-3',1),
 ('Elden Ring','Rise, Tarnished - best price guaranteed','/banners/elden-ring.jpg','/product/elden-ring',2),
 ('Hogwarts Legacy','Live your wizarding world adventure','/banners/hogwarts.jpg','/product/hogwarts-legacy',3);
