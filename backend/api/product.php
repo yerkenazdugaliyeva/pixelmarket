@@ -5,7 +5,7 @@ require __DIR__ . '/bootstrap.php';
 $slug = trim($_GET['slug'] ?? '');
 if ($slug === '') respond(['error' => 'slug is required'], 400);
 
-$stmt = $pdo->prepare(product_select() . ' WHERE p.slug = ? GROUP BY p.id');
+$stmt = $pdo->prepare(product_select() . ' WHERE p.slug = ? GROUP BY p.id, pl.id, rg.id');
 $stmt->execute([$slug]);
 $row = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$row) respond(['error' => 'Product not found'], 404);

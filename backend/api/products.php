@@ -55,7 +55,7 @@ $orderBy = match ($sort) {
 
 $sql = product_select()
      . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
-     . ' GROUP BY p.id'
+     . ' GROUP BY p.id, pl.id, rg.id'
      . ($having ? ' HAVING ' . implode(' AND ', $having) : '');
 
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM ($sql) t");
